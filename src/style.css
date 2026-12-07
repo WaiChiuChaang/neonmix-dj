@@ -181,6 +181,7 @@ html, body {
   position: fixed; inset: 0; background: rgba(5,2,12,.85); backdrop-filter: blur(6px);
   display: grid; place-items: center; z-index: 50; padding: 16px;
 }
+.modal[hidden] { display: none; }
 .modal-card {
   width: 100%; max-width: 420px; max-height: 80vh; overflow: auto;
   background: var(--panel); border: 1px solid var(--neon-purple); border-radius: 16px;
