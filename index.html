@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0118" />
+<title>NEON//MIX — Mobile DJ</title>
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <span class="logo">NEON<span class="slash">//</span>MIX</span>
+    <button id="libraryBtn" class="btn btn-ghost">☰ Library</button>
+  </header>
+
+  <!-- Decks -->
+  <main class="decks">
+    <section class="deck" id="deckA" data-deck="A">
+      <div class="deck-header">
+        <span class="deck-tag deck-a">A</span>
+        <div class="track-info">
+          <div class="track-title" id="titleA">— load a track —</div>
+          <div class="track-bpm" id="bpmA">BPM --</div>
+        </div>
+        <label class="load-btn">⬆ Load<input type="file" accept="audio/*" class="file-input" data-deck="A" hidden /></label>
+      </div>
+      <div class="turntable">
+        <div class="platter" id="platterA">
+          <div class="vinyl"><div class="vinyl-label"></div><div class="vinyl-grooves"></div></div>
+        </div>
+      </div>
+      <div class="wave" id="waveA"></div>
+      <div class="deck-controls">
+        <button class="btn cue" data-act="cue" data-deck="A">CUE</button>
+        <button class="btn play" data-act="play" data-deck="A">▶</button>
+        <button class="btn loop" data-act="loop" data-deck="A">LOOP</button>
+        <button class="btn sync" data-act="sync" data-deck="A">SYNC</button>
+        <div class="knob" data-knob="tempo" data-deck="A"><div class="knob-cap"></div><span class="knob-label">TEMPO <b class="knob-val" id="tempoA">0%</b></span></div>
+        <div class="knob" data-knob="bass" data-deck="A"><div class="knob-cap"></div><span class="knob-label">BASS</span></div>
+        <div class="knob" data-knob="mid" data-deck="A"><div class="knob-cap"></div><span class="knob-label">MID</span></div>
+        <div class="knob" data-knob="treble" data-deck="A"><div class="knob-cap"></div><span class="knob-label">TREBLE</span></div>
+      </div>
+    </section>
+
+    <section class="deck deck-b" id="deckB" data-deck="B">
+      <div class="deck-header">
+        <span class="deck-tag deck-b">B</span>
+        <div class="track-info">
+          <div class="track-title" id="titleB">— load a track —</div>
+          <div class="track-bpm" id="bpmB">BPM --</div>
+        </div>
+        <label class="load-btn">⬆ Load<input type="file" accept="audio/*" class="file-input" data-deck="B" hidden /></label>
+      </div>
+      <div class="turntable">
+        <div class="platter" id="platterB">
+          <div class="vinyl"><div class="vinyl-label"></div><div class="vinyl-grooves"></div></div>
+        </div>
+      </div>
+      <div class="wave" id="waveB"></div>
+      <div class="deck-controls">
+        <button class="btn cue" data-act="cue" data-deck="B">CUE</button>
+        <button class="btn play" data-act="play" data-deck="B">▶</button>
+        <button class="btn loop" data-act="loop" data-deck="B">LOOP</button>
+        <button class="btn sync" data-act="sync" data-deck="B">SYNC</button>
+        <div class="knob" data-knob="tempo" data-deck="B"><div class="knob-cap"></div><span class="knob-label">TEMPO <b class="knob-val" id="tempoB">0%</b></span></div>
+        <div class="knob" data-knob="bass" data-deck="B"><div class="knob-cap"></div><span class="knob-label">BASS</span></div>
+        <div class="knob" data-knob="mid" data-deck="B"><div class="knob-cap"></div><span class="knob-label">MID</span></div>
+        <div class="knob" data-knob="treble" data-deck="B"><div class="knob-cap"></div><span class="knob-label">TREBLE</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Center mixer -->
+  <section class="mixer">
+    <div class="crossfader-wrap">
+      <span class="cf-label">A</span>
+      <input type="range" id="crossfader" class="crossfader" min="0" max="1" step="0.01" value="0.5" orient="horizontal" />
+      <span class="cf-label">B</span>
+    </div>
+    <div class="pad-grid" id="padGrid"></div>
+  </section>
+</div>
+
+<!-- Library modal -->
+<div class="modal" id="libraryModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>TRACK LIBRARY</h2>
+      <button class="btn btn-ghost" id="closeLibrary">✕</button>
+    </div>
+    <label class="btn btn-primary add-tracks">＋ Add tracks<input type="file" id="libraryFiles" accept="audio/*" multiple hidden /></label>
+    <ul class="library-list" id="libraryList"></ul>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
